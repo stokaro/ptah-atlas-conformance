@@ -3747,7 +3747,7 @@
     "fixture": "sql/migrate/testdata/lex",
     "stage": "lint",
     "outcome": "ok",
-    "detail": "content findings: coverage/routine-body, destructive/drop-table, rollout/drop-table, locking/create-index, locking/create-trigger, security/dynamic-sql-from-value, locking/add-exclusion-constraint"
+    "detail": "content findings: coverage/routine-body, locking/create-index, locking/create-trigger, security/dynamic-sql-from-value, locking/add-exclusion-constraint"
   },
   {
     "probe": "lint-parity",
