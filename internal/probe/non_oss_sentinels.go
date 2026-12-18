@@ -101,8 +101,8 @@ func nonOSSSentinels() []nonOSSSentinel {
 			invocationPath: []string{"schema", "push"},
 			ceAbortPath:    []string{"schema", "push"},
 			summary:        "Push schema state to Atlas Cloud",
-			reason:         "Atlas Cloud / registry workflow",
-			policy:         nonOSSSentinelUnavailable,
+			reason:         "Atlas Cloud / registry workflow; Ptah implements it as an open capability that publishes to the project's repository storage",
+			policy:         nonOSSSentinelOpen,
 		},
 		{
 			invocationPath: []string{"migrate", "checkpoint"},
@@ -129,8 +129,8 @@ func nonOSSSentinels() []nonOSSSentinel {
 			invocationPath: []string{"migrate", "push"},
 			ceAbortPath:    []string{"migrate", "push"},
 			summary:        "Push migration directory to Atlas Cloud",
-			reason:         "Atlas Cloud / registry workflow",
-			policy:         nonOSSSentinelUnavailable,
+			reason:         "Atlas Cloud / registry workflow; Ptah implements it as an open capability that publishes to the project's repository storage",
+			policy:         nonOSSSentinelOpen,
 		},
 		{
 			invocationPath: []string{"migrate", "rebase"},

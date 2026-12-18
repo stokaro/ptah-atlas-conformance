@@ -632,16 +632,23 @@
   {
     "probe": "ptah-non-oss-sentinel",
     "fixture": "atlas schema push",
-    "stage": "out-of-scope-runtime",
+    "stage": "availability-boundary",
     "outcome": "ok",
-    "detail": "`atlas schema push` preserves the strict Ptah-owned unavailable-command boundary (exit 1, empty stdout, and byte-exact stderr)"
+    "detail": "`atlas schema push` does not return either unavailable-command sentinel; command registration is checked by help/usage and behavior is checked by the matching workflow probe"
   },
   {
     "probe": "ptah-non-oss-sentinel",
     "fixture": "atlas schema push",
-    "stage": "out-of-scope-help",
+    "stage": "usage",
     "outcome": "ok",
-    "detail": "`atlas schema push --help` preserves the byte-exact Ptah-owned unavailable-command help boundary"
+    "detail": "usage matches the first-party open-capability contract: `atlas schema push [flags] schema[:tag]` (Atlas CE has no help for this verb)"
+  },
+  {
+    "probe": "ptah-non-oss-sentinel",
+    "fixture": "atlas schema push",
+    "stage": "flags",
+    "outcome": "ok",
+    "detail": "exposes the first-party required long flags: --desc --dev-url --format --lock-timeout --schema --tag --url --version (extra flags are allowed; Atlas CE has no flag oracle for this verb)"
   },
   {
     "probe": "ptah-non-oss-sentinel",
@@ -709,16 +716,23 @@
   {
     "probe": "ptah-non-oss-sentinel",
     "fixture": "atlas migrate push",
-    "stage": "out-of-scope-runtime",
+    "stage": "availability-boundary",
     "outcome": "ok",
-    "detail": "`atlas migrate push` preserves the strict Ptah-owned unavailable-command boundary (exit 1, empty stdout, and byte-exact stderr)"
+    "detail": "`atlas migrate push` does not return either unavailable-command sentinel; command registration is checked by help/usage and behavior is checked by the matching workflow probe"
   },
   {
     "probe": "ptah-non-oss-sentinel",
     "fixture": "atlas migrate push",
-    "stage": "out-of-scope-help",
+    "stage": "usage",
     "outcome": "ok",
-    "detail": "`atlas migrate push --help` preserves the byte-exact Ptah-owned unavailable-command help boundary"
+    "detail": "usage matches the first-party open-capability contract: `atlas migrate push [flags] directory[:tag]` (Atlas CE has no help for this verb)"
+  },
+  {
+    "probe": "ptah-non-oss-sentinel",
+    "fixture": "atlas migrate push",
+    "stage": "flags",
+    "outcome": "ok",
+    "detail": "exposes the first-party required long flags: --dev-url --dir --dir-format --format --lock-timeout --tag (extra flags are allowed; Atlas CE has no flag oracle for this verb)"
   },
   {
     "probe": "ptah-non-oss-sentinel",
