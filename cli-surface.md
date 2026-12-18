@@ -20,7 +20,7 @@ Every discovered OSS Atlas CE command and documented Pro-surface flag is present
 
 - Atlas CE binary: `atlas community version v1.4.0`
 - Ptah at the `ptah.run` version `go.mod` requires
-- Outcomes: **112 ok**, **0 gap**, **0 fail**, **0 panic**
+- Outcomes: **114 ok**, **0 gap**, **0 fail**, **0 panic**
 - Full gate: **0 non-OK** (passes CI)
 - Regression budget input: **0 unwaived non-OK**, 0 waived
 
@@ -123,8 +123,9 @@ Every discovered OSS Atlas CE command and documented Pro-surface flag is present
 | — | ok | ptah-non-oss-sentinel | `atlas migrate edit` | availability-boundary | `atlas migrate edit` does not return either unavailable-command sentinel; command registration is checked by help/usage and behavior is checked by the matching workflow probe |  |
 | — | ok | ptah-non-oss-sentinel | `atlas migrate edit` | flags | exposes the first-party required long flags: --dir --dir-format (extra flags are allowed; Atlas CE has no flag oracle for this verb) |  |
 | — | ok | ptah-non-oss-sentinel | `atlas migrate edit` | usage | usage matches the first-party open-capability contract: `atlas migrate edit [flags] {name \| version}` (Atlas CE has no help for this verb) |  |
-| — | ok | ptah-non-oss-sentinel | `atlas migrate push` | out-of-scope-help | `atlas migrate push --help` preserves the byte-exact Ptah-owned unavailable-command help boundary |  |
-| — | ok | ptah-non-oss-sentinel | `atlas migrate push` | out-of-scope-runtime | `atlas migrate push` preserves the strict Ptah-owned unavailable-command boundary (exit 1, empty stdout, and byte-exact stderr) |  |
+| — | ok | ptah-non-oss-sentinel | `atlas migrate push` | availability-boundary | `atlas migrate push` does not return either unavailable-command sentinel; command registration is checked by help/usage and behavior is checked by the matching workflow probe |  |
+| — | ok | ptah-non-oss-sentinel | `atlas migrate push` | flags | exposes the first-party required long flags: --dev-url --dir --dir-format --format --lock-timeout --tag (extra flags are allowed; Atlas CE has no flag oracle for this verb) |  |
+| — | ok | ptah-non-oss-sentinel | `atlas migrate push` | usage | usage matches the first-party open-capability contract: `atlas migrate push [flags] directory[:tag]` (Atlas CE has no help for this verb) |  |
 | — | ok | ptah-non-oss-sentinel | `atlas migrate rebase` | availability-boundary | `atlas migrate rebase` does not return either unavailable-command sentinel; command registration is checked by help/usage and behavior is checked by the matching workflow probe |  |
 | — | ok | ptah-non-oss-sentinel | `atlas migrate rebase` | flags | exposes the first-party required long flags: --dir --dir-format (extra flags are allowed; Atlas CE has no flag oracle for this verb) |  |
 | — | ok | ptah-non-oss-sentinel | `atlas migrate rebase` | usage | usage matches the first-party open-capability contract: `atlas migrate rebase [flags] {name \| version}...` (Atlas CE has no help for this verb) |  |
@@ -159,8 +160,9 @@ Every discovered OSS Atlas CE command and documented Pro-surface flag is present
 | — | ok | ptah-non-oss-sentinel | `atlas schema plan validate` | availability-boundary | `atlas schema plan validate` does not return either unavailable-command sentinel; command registration is checked by help/usage and behavior is checked by the matching workflow probe |  |
 | — | ok | ptah-non-oss-sentinel | `atlas schema plan validate` | flags | exposes the first-party required long flags: --auto-approve --dev-url --exclude --file --format --from --include --lock-timeout --repo --schema --to (extra flags are allowed; Atlas CE has no flag oracle for this verb) |  |
 | — | ok | ptah-non-oss-sentinel | `atlas schema plan validate` | usage | usage matches the first-party open-capability contract: `atlas schema plan validate [flags]` (Atlas CE has no help for this verb) |  |
-| — | ok | ptah-non-oss-sentinel | `atlas schema push` | out-of-scope-help | `atlas schema push --help` preserves the byte-exact Ptah-owned unavailable-command help boundary |  |
-| — | ok | ptah-non-oss-sentinel | `atlas schema push` | out-of-scope-runtime | `atlas schema push` preserves the strict Ptah-owned unavailable-command boundary (exit 1, empty stdout, and byte-exact stderr) |  |
+| — | ok | ptah-non-oss-sentinel | `atlas schema push` | availability-boundary | `atlas schema push` does not return either unavailable-command sentinel; command registration is checked by help/usage and behavior is checked by the matching workflow probe |  |
+| — | ok | ptah-non-oss-sentinel | `atlas schema push` | flags | exposes the first-party required long flags: --desc --dev-url --format --lock-timeout --schema --tag --url --version (extra flags are allowed; Atlas CE has no flag oracle for this verb) |  |
+| — | ok | ptah-non-oss-sentinel | `atlas schema push` | usage | usage matches the first-party open-capability contract: `atlas schema push [flags] schema[:tag]` (Atlas CE has no help for this verb) |  |
 | — | ok | ptah-non-oss-sentinel | `atlas schema test` | availability-boundary | `atlas schema test` does not return either unavailable-command sentinel; command registration is checked by help/usage and behavior is checked by the matching workflow probe |  |
 | — | ok | ptah-non-oss-sentinel | `atlas schema test` | flags | exposes the first-party required long flags: --dev-url --run --url (extra flags are allowed; Atlas CE has no flag oracle for this verb) |  |
 | — | ok | ptah-non-oss-sentinel | `atlas schema test` | usage | usage matches the first-party open-capability contract: `atlas schema test [flags] [paths]` (Atlas CE has no help for this verb) |  |

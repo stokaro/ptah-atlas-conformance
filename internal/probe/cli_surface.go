@@ -274,7 +274,8 @@ func buildNonOSSSentinelResults(bin string, buildErr error) []Result {
 
 // compareOutOfScopeCommand checks an out-of-scope Atlas command that Ptah
 // deliberately keeps as a CE-boundary stub — the Cloud/registry verbs such as
-// `migrate push`, `schema push`, and the `schema plan` registry sub-verbs.
+// the `schema plan` registry sub-verbs (`approve`, `list`, `pull`, `push`,
+// `rm`).
 // The expectation is exact in the closed direction: bare execution must exit
 // 1 with Ptah's command-specific diagnostic on stderr and no stdout, while
 // --help must exit 0 with command-specific help on stdout and no stderr.
@@ -358,8 +359,9 @@ type implementedProVerbSurface struct {
 // implementedProVerbSurfaces lists the out-of-scope Atlas commands Ptah has
 // implemented as open capabilities: `migrate test` / `schema test`
 // (stokaro/ptah#805), `migrate edit` / `rebase` / `rm` (stokaro/ptah#807),
-// the local half of `schema plan` (stokaro/ptah#809), and the earlier
-// `migrate checkpoint` (stokaro/ptah#660). For these verbs the out-of-scope
+// the local half of `schema plan` (stokaro/ptah#809), `migrate push` and
+// `schema push` to the project's repository storage (stokaro/ptah#6334), and
+// the earlier `migrate checkpoint` (stokaro/ptah#660). For these verbs the out-of-scope
 // expectation is tight in the open direction: they must resolve with a real
 // command surface, and regressing to Atlas CE's community-version abort stub
 // is a conformance gap. Out-of-scope verbs absent from this map must keep the
@@ -381,6 +383,10 @@ func implementedProVerbSurfaces() map[string]implementedProVerbSurface {
 			usage: "atlas migrate edit [flags] {name | version}",
 			flags: []string{"--dir", "--dir-format"},
 		},
+		"migrate push": {
+			usage: "atlas migrate push [flags] directory[:tag]",
+			flags: []string{"--dev-url", "--dir", "--dir-format", "--format", "--lock-timeout", "--tag"},
+		},
 		"migrate rebase": {
 			usage: "atlas migrate rebase [flags] {name | version}...",
 			flags: []string{"--dir", "--dir-format"},
@@ -396,6 +402,12 @@ func implementedProVerbSurfaces() map[string]implementedProVerbSurface {
 		"schema test": {
 			usage: "atlas schema test [flags] [paths]",
 			flags: []string{"--dev-url", "--run", "--url"},
+		},
+		"schema push": {
+			usage: "atlas schema push [flags] schema[:tag]",
+			flags: []string{
+				"--desc", "--dev-url", "--format", "--lock-timeout", "--schema", "--tag", "--url", "--version",
+			},
 		},
 		"schema plan": {
 			usage: "atlas schema plan [flags]",
