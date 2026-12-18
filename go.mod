@@ -2,13 +2,13 @@ module github.com/stokaro/ptah-atlas-conformance
 
 go 1.26.7
 
-toolchain go1.27.4
+toolchain go1.27.5
 
 require (
 	github.com/frankban/quicktest v1.14.6
 	github.com/google/go-cmp v0.7.0
 	github.com/hashicorp/hcl/v2 v2.26.0
-	github.com/zclconf/go-cty v1.20.0
+	github.com/zclconf/go-cty v1.20.1
 	modernc.org/sqlite v1.64.0
 	ptah.run v0.41.0
 )
