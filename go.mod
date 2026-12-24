@@ -10,7 +10,7 @@ require (
 	github.com/hashicorp/hcl/v2 v2.26.0
 	github.com/zclconf/go-cty v1.20.1
 	modernc.org/sqlite v1.64.0
-	ptah.run v0.45.0
+	ptah.run v0.46.0
 )
 
 require (
@@ -63,7 +63,7 @@ require (
 	golang.org/x/sys v0.51.0 // indirect
 	golang.org/x/text v0.45.0 // indirect
 	golang.org/x/tools v0.54.0 // indirect
-	modernc.org/libc v1.83.3 // indirect
+	modernc.org/libc v1.83.4 // indirect
 	modernc.org/mathutil v1.7.1 // indirect
 	modernc.org/memory v1.13.2 // indirect
 	ptah.run/sqlsyntax v0.2.0 // indirect
