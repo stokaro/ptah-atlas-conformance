@@ -480,10 +480,10 @@ Every fixture is covered. The conformance gate is green.
 | — | ok | lint-parity | `internal/integration/testdata/migrations/mysqlock` | lint | no substantive lint findings expected |  |
 | — | ok | lint-parity | `internal/integration/testdata/migrations/postgres` | lint | no substantive lint findings expected |  |
 | — | ok | lint-parity | `sql/migrate/testdata/golang-migrate` | lint | no substantive lint findings expected |  |
-| — | ok | lint-parity | `sql/migrate/testdata/lex` | lint | content findings: coverage/routine-body, locking/create-index, locking/create-trigger, security/dynamic-sql-from-value, locking/add-exclusion-constraint |  |
-| — | ok | lint-parity | `sql/migrate/testdata/lexbegintry` | lint | content findings: coverage/routine-body |  |
+| — | ok | lint-parity | `sql/migrate/testdata/lex` | lint | content findings: coverage/routine-body, transaction/explicit-transaction, locking/create-index, locking/create-trigger, security/dynamic-sql-from-value, locking/add-exclusion-constraint |  |
+| — | ok | lint-parity | `sql/migrate/testdata/lexbegintry` | lint | content findings: coverage/routine-body, transaction/explicit-transaction |  |
 | — | ok | lint-parity | `sql/migrate/testdata/lexescaped` | lint | no substantive lint findings expected |  |
-| — | ok | lint-parity | `sql/migrate/testdata/lexgroup` | lint | content findings: locking/create-trigger, coverage/routine-body |  |
+| — | ok | lint-parity | `sql/migrate/testdata/lexgroup` | lint | content findings: locking/create-trigger, transaction/explicit-transaction, coverage/routine-body |  |
 | — | ok | lint-parity | `sql/migrate/testdata/migrate` | lint | DROP TABLE appears only in down/rollback SQL, so no destructive up finding is expected |  |
 | — | ok | lint-parity | `sql/migrate/testdata/migrate/sub` | lint | no substantive lint findings expected |  |
 | — | ok | lint-parity | `sql/migrate/testdata/partial-checkpoint` | lint | no substantive lint findings expected |  |
