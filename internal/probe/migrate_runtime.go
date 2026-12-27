@@ -1647,7 +1647,7 @@ func mysqlMigrateTxtarCheckHiddenStatements(bin, dbURL, label string) Result {
 		check: mysqlExecutableCommentOpen(label) + " SELECT 1; COMMIT; CREATE TABLE " +
 			quoteMySQLIdentifier(schema) + ".hidden_must_not_run (id integer) */;",
 		outputParts: []string{"one read-only SELECT statement", "got 3 statements"},
-		detail:      "rejected multiple statements hidden in an executable comment before query execution; migration.sql did not run",
+		detail:      "rejected multiple statements hidden in an executable comment before query execution; no migration ran",
 	})
 }
 
@@ -1657,7 +1657,7 @@ func mysqlMigrateTxtarCheckNumericBody(bin, dbURL, label string) Result {
 		fixtureSuffix: "txtar-check-short-numeric-body",
 		check:         mysqlExecutableCommentOpen(label) + "1234 SELECT 1 */;",
 		outputParts:   []string{"check assertion must be a read-only SELECT statement"},
-		detail:        "treated a short numeric executable-comment prefix as SQL body rather than a version guard; the non-SELECT assertion failed closed",
+		detail:        "treated a short numeric executable-comment prefix as SQL body rather than a version guard; the non-SELECT assertion was refused before any migration ran",
 	})
 }
 
@@ -1711,12 +1711,12 @@ func runMySQLTxtarCheckFailure(
 		return migrateRuntimeFail(fixture, "inspect", err)
 	}
 	defer func() { _ = conn.Close() }()
-	if detail := compareMySQLTables(conn, schema, []string{"atlas_schema_revisions", "base"}); detail != "" {
+	// Ptah reads the checks of every pending file before it runs the first one, so
+	// a check it refuses leaves the migration before it unapplied as well.
+	if detail := compareMySQLTables(conn, schema, []string{"atlas_schema_revisions"}); detail != "" {
 		return Result{migrateRuntimeProbeName, fixture, "inspect", Gap, detail, issue}
 	}
-	if detail := compareMySQLRevisions(conn, schema, []sqliteRevisionFact{
-		{Version: "1", Description: "base", Applied: 1, Total: 1, OperatorVersion: "Ptah"},
-	}); detail != "" {
+	if detail := compareMySQLRevisions(conn, schema, nil); detail != "" {
 		return Result{migrateRuntimeProbeName, fixture, "revisions", Gap, detail, issue}
 	}
 	return Result{migrateRuntimeProbeName, fixture, "inspect", OK,

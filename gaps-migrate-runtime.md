@@ -52,13 +52,13 @@ Every fixture is covered. The conformance gate is green.
 | — | ok | migrate-runtime | `mariadb/apply-state` | inspect | apply created expected MariaDB tables and Atlas revision rows |  |
 | — | ok | migrate-runtime | `mariadb/modified-check-plan` | plan | Atlas CE and ptah-compat both replaced the modified MariaDB CHECK with DROP CONSTRAINT and ADD CONSTRAINT, and MariaDB applied each plan and stored `qty` > 0 |  |
 | — | ok | migrate-runtime | `mariadb/txtar-check-comment-semantics` | inspect | MariaDB executable comments and short numeric comment bodies retained their SQL semantics in named checks |  |
-| — | ok | migrate-runtime | `mariadb/txtar-check-hidden-statements` | inspect | MariaDB rejected multiple statements hidden in an executable comment before query execution; migration.sql did not run |  |
-| — | ok | migrate-runtime | `mariadb/txtar-check-short-numeric-body` | inspect | MariaDB treated a short numeric executable-comment prefix as SQL body rather than a version guard; the non-SELECT assertion failed closed |  |
+| — | ok | migrate-runtime | `mariadb/txtar-check-hidden-statements` | inspect | MariaDB rejected multiple statements hidden in an executable comment before query execution; no migration ran |  |
+| — | ok | migrate-runtime | `mariadb/txtar-check-short-numeric-body` | inspect | MariaDB treated a short numeric executable-comment prefix as SQL body rather than a version guard; the non-SELECT assertion was refused before any migration ran |  |
 | — | ok | migrate-runtime | `mysql/apply-dry-run-stored-state` | inspect | MySQL apply dry-run read the custom-schema stored revision, planned only version 2, and left tables and revision identity state unchanged |  |
 | — | ok | migrate-runtime | `mysql/apply-state` | inspect | apply created expected MySQL tables and Atlas revision rows |  |
 | — | ok | migrate-runtime | `mysql/txtar-check-comment-semantics` | inspect | MySQL executable comments and short numeric comment bodies retained their SQL semantics in named checks |  |
-| — | ok | migrate-runtime | `mysql/txtar-check-hidden-statements` | inspect | MySQL rejected multiple statements hidden in an executable comment before query execution; migration.sql did not run |  |
-| — | ok | migrate-runtime | `mysql/txtar-check-short-numeric-body` | inspect | MySQL treated a short numeric executable-comment prefix as SQL body rather than a version guard; the non-SELECT assertion failed closed |  |
+| — | ok | migrate-runtime | `mysql/txtar-check-hidden-statements` | inspect | MySQL rejected multiple statements hidden in an executable comment before query execution; no migration ran |  |
+| — | ok | migrate-runtime | `mysql/txtar-check-short-numeric-body` | inspect | MySQL treated a short numeric executable-comment prefix as SQL body rather than a version guard; the non-SELECT assertion was refused before any migration ran |  |
 | — | ok | migrate-runtime | `postgres/apply-dry-run-stored-state` | inspect | PostgreSQL apply dry-run read the custom-schema stored revision, planned only version 2, and left relations and revision identity state unchanged |  |
 | — | ok | migrate-runtime | `postgres/custom-revisions-schema` | inspect | apply created expected PostgreSQL schema objects and Atlas revision rows in a custom revisions schema |  |
 | — | ok | migrate-runtime | `postgres/generate-diff-skip-drop-table` | generate | `diff.skip: [drop_table]` omitted the DROP TABLE, recorded the omission comment, and kept the ADD COLUMN change |  |

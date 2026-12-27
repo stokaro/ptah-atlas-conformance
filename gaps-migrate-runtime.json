@@ -641,14 +641,14 @@
     "fixture": "mysql/txtar-check-hidden-statements",
     "stage": "inspect",
     "outcome": "ok",
-    "detail": "MySQL rejected multiple statements hidden in an executable comment before query execution; migration.sql did not run"
+    "detail": "MySQL rejected multiple statements hidden in an executable comment before query execution; no migration ran"
   },
   {
     "probe": "migrate-runtime",
     "fixture": "mysql/txtar-check-short-numeric-body",
     "stage": "inspect",
     "outcome": "ok",
-    "detail": "MySQL treated a short numeric executable-comment prefix as SQL body rather than a version guard; the non-SELECT assertion failed closed"
+    "detail": "MySQL treated a short numeric executable-comment prefix as SQL body rather than a version guard; the non-SELECT assertion was refused before any migration ran"
   },
   {
     "probe": "migrate-runtime",
@@ -676,14 +676,14 @@
     "fixture": "mariadb/txtar-check-hidden-statements",
     "stage": "inspect",
     "outcome": "ok",
-    "detail": "MariaDB rejected multiple statements hidden in an executable comment before query execution; migration.sql did not run"
+    "detail": "MariaDB rejected multiple statements hidden in an executable comment before query execution; no migration ran"
   },
   {
     "probe": "migrate-runtime",
     "fixture": "mariadb/txtar-check-short-numeric-body",
     "stage": "inspect",
     "outcome": "ok",
-    "detail": "MariaDB treated a short numeric executable-comment prefix as SQL body rather than a version guard; the non-SELECT assertion failed closed"
+    "detail": "MariaDB treated a short numeric executable-comment prefix as SQL body rather than a version guard; the non-SELECT assertion was refused before any migration ran"
   },
   {
     "probe": "migrate-runtime",
