@@ -3747,14 +3747,14 @@
     "fixture": "sql/migrate/testdata/lex",
     "stage": "lint",
     "outcome": "ok",
-    "detail": "content findings: coverage/routine-body, locking/create-index, locking/create-trigger, security/dynamic-sql-from-value, locking/add-exclusion-constraint"
+    "detail": "content findings: coverage/routine-body, transaction/explicit-transaction, locking/create-index, locking/create-trigger, security/dynamic-sql-from-value, locking/add-exclusion-constraint"
   },
   {
     "probe": "lint-parity",
     "fixture": "sql/migrate/testdata/lexbegintry",
     "stage": "lint",
     "outcome": "ok",
-    "detail": "content findings: coverage/routine-body"
+    "detail": "content findings: coverage/routine-body, transaction/explicit-transaction"
   },
   {
     "probe": "lint-parity",
@@ -3768,7 +3768,7 @@
     "fixture": "sql/migrate/testdata/lexgroup",
     "stage": "lint",
     "outcome": "ok",
-    "detail": "content findings: locking/create-trigger, coverage/routine-body"
+    "detail": "content findings: locking/create-trigger, transaction/explicit-transaction, coverage/routine-body"
   },
   {
     "probe": "lint-parity",
