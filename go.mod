@@ -10,7 +10,7 @@ require (
 	github.com/hashicorp/hcl/v2 v2.26.0
 	github.com/zclconf/go-cty v1.20.1
 	modernc.org/sqlite v1.64.0
-	ptah.run v0.47.2
+	ptah.run v0.47.3-0.20261227081722-d3aabe69c260
 )
 
 require (
