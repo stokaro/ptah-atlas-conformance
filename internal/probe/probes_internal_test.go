@@ -3310,13 +3310,32 @@ func TestTxtarPostgresEnumColumnHCLShowAndSQLRendering(t *testing.T) {
 	c.Assert(actualSQL, qt.Contains, `"status" "status" NOT NULL DEFAULT 'inactive'`)
 }
 
+func TestAtlasPostgresHCLTypeName(t *testing.T) {
+	for _, test := range []struct{ typ, want string }{
+		{typ: "integer", want: "integer"},
+		{typ: "character varying", want: "character_varying"},
+		{typ: "character varying(255)", want: "character_varying(255)"},
+		{typ: "interval", want: "interval"},
+		{typ: "interval(1)", want: "interval(1)"},
+		{typ: "interval second(1)", want: "second(1)"},
+		{typ: "interval day to second(4)", want: "day_to_second(4)"},
+		{typ: "numeric(10,2)", want: "numeric(10,2)"},
+		{typ: "timestamp(3) with time zone", want: "timestamp(3) with time zone"},
+	} {
+		t.Run(test.typ, func(t *testing.T) {
+			c := qt.New(t)
+			c.Assert(atlasPostgresHCLTypeName(test.typ), qt.Equals, test.want)
+		})
+	}
+}
+
 func TestTxtarPostgresDomainColumnHCLAndShowRendering(t *testing.T) {
 	c := qt.New(t)
 	fx := Fixture{Name: "postgres/column-domain.txtar"}
 	statements := []ast.Node{
 		&ast.ExtensionStatement{Payload: &pgtype.CreateDomain{
 			Target:   pgtype.Target{Kind: pgtype.DomainKind, Schema: "script_column_domain", Name: "positive_int"},
-			BaseType: "bigint", Check: "VALUE > 0",
+			BaseType: "bigint", Checks: []pgtype.DomainCheck{{Expression: "VALUE > 0"}},
 		}},
 		&ast.CreateTableNode{
 			Name: "users",

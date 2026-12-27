@@ -8452,7 +8452,26 @@ func atlasColumnHCLType(dialect, schemaName string, column *ast.ColumnNode, doma
 	if dialect == "postgresql" && strings.HasPrefix(normalized, "char(") {
 		return "character" + strings.TrimPrefix(normalized, "char")
 	}
+	if dialect == "postgresql" {
+		return atlasPostgresHCLTypeName(atlasColumnType(dialect, typ))
+	}
 	return atlasColumnType(dialect, typ)
+}
+
+// atlasPostgresHCLTypeName spells a type of several words as the one word an HCL
+// document has for it. `character varying(255)` is character_varying(255), and
+// `interval day to second(4)` is day_to_second(4). Ptah writes a type it read
+// from HCL as SQL does.
+func atlasPostgresHCLTypeName(typ string) string {
+	name, modifier := typ, ""
+	if open := strings.Index(typ, "("); open >= 0 {
+		name, modifier = typ[:open], typ[open:]
+	}
+	if modifier != "" && !strings.HasSuffix(modifier, ")") {
+		return typ
+	}
+	name = strings.TrimPrefix(strings.TrimSpace(name), "interval ")
+	return strings.ReplaceAll(name, " ", "_") + modifier
 }
 
 func atlasPostgresEnumHCLType(
